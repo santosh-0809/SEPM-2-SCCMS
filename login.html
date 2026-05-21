@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <button class="back-btn" onclick="window.location.href = 'home.html'">
+      ⬅
+    </button>
+
+    <div class="navbar">
+      <div class="logo">
+        <img src="assets/student-logo.png" />
+
+        <p>SREIT Shiroda Goa</p>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="login-container">
+        <h2>Login</h2>
+
+        <select id="loginRole">
+          <option value="">Select Role</option>
+
+          <option value="Student">Student</option>
+
+          <option value="Teacher">Teacher</option>
+
+          <option value="Staff">Staff</option>
+
+          <option value="Admin">Admin</option>
+        </select>
+
+        <input type="email" id="loginEmail" placeholder="Enter Email" />
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter Password"
+        />
+
+        <button onclick="login()">Login</button>
+
+        <p style="margin-top: 15px">
+          <a href="forgot-password.html"> Forgot Password? </a>
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
