@@ -497,5 +497,5 @@ function logout() {
     localStorage.removeItem("currentUser");
 
     window.location.href =
-    "home.html";
+    "index.html";
 }
