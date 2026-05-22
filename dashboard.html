@@ -6,11 +6,16 @@
     <title>Dashboard</title>
 
     <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
   </head>
 
   <body>
     <button class="back-btn" onclick="window.location.href = 'index.html'">
-      ⬅
+      <i class="fa-solid fa-arrow-left"></i>
     </button>
 
     <div class="container">
@@ -19,22 +24,53 @@
 
         <ul>
           <li>
-            <a href="dashboard.html"> Dashboard </a>
+            <a href="dashboard.html">
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </a>
           </li>
 
           <li>
-            <a href="complaint.html"> Add Complaint </a>
+            <a href="complaint.html">
+              <i class="fa-solid fa-plus"></i>
+              Add Complaint
+            </a>
           </li>
 
           <li>
-            <a href="#" onclick="logout()"> Logout </a>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
           </li>
         </ul>
       </div>
 
       <div class="main">
-        <div class="topbar">
-          <h2 id="welcome"></h2>
+        <div class="welcome-banner">
+          <h1 id="welcome"></h1>
+
+          <p>Manage your campus complaints easily</p>
+        </div>
+
+        <div class="dashboard-cards">
+          <div class="dashboard-card">
+            <h2 id="totalComplaints"></h2>
+
+            <p>Total Complaints</p>
+          </div>
+
+          <div class="dashboard-card pending">
+            <h2 id="pendingCount"></h2>
+
+            <p>Pending</p>
+          </div>
+
+          <div class="dashboard-card resolved">
+            <h2 id="resolvedCount"></h2>
+
+            <p>Resolved</p>
+          </div>
         </div>
 
         <div class="section">
@@ -48,11 +84,6 @@
           <p>
             <strong>Role:</strong>
             <span id="userRole"></span>
-          </p>
-
-          <p>
-            <strong>Total Complaints:</strong>
-            <span id="totalComplaints"></span>
           </p>
         </div>
 

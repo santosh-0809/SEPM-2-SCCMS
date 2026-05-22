@@ -1,6 +1,13 @@
+// ================= CURRENT USER =================
+
+let currentUser =
+JSON.parse(localStorage.getItem("currentUser"));
+
+
+
 // ================= SIGNUP =================
 
-function signup() {
+function signup(){
 
     let role =
     document.getElementById("role").value;
@@ -19,7 +26,7 @@ function signup() {
         name === "" ||
         email === "" ||
         password === ""
-    ) {
+    ){
 
         alert("Please fill all fields");
         return;
@@ -30,16 +37,18 @@ function signup() {
     || [];
 
     let existingUser =
-    users.find(user => user.email === email);
+    users.find(
+        user => user.email === email
+    );
 
-    if(existingUser) {
+    if(existingUser){
 
         alert("User already exists");
         return;
     }
 
     let uniqueId =
-    role.toUpperCase().substring(0,3)
+    role.substring(0,3).toUpperCase()
     + Math.floor(Math.random() * 100000);
 
     let user = {
@@ -72,7 +81,7 @@ function signup() {
 
 // ================= LOGIN =================
 
-function login() {
+function login(){
 
     let role =
     document.getElementById("loginRole").value;
@@ -82,6 +91,16 @@ function login() {
 
     let password =
     document.getElementById("loginPassword").value;
+
+    if(
+        role === "" ||
+        email === "" ||
+        password === ""
+    ){
+
+        alert("Please fill all fields");
+        return;
+    }
 
     let users =
     JSON.parse(localStorage.getItem("users"))
@@ -95,7 +114,7 @@ function login() {
         u.password === password
     );
 
-    if(!user) {
+    if(!user){
 
         alert("Invalid Credentials");
         return;
@@ -108,12 +127,12 @@ function login() {
 
     alert("Login Successful");
 
-    if(role === "Admin") {
+    if(role === "Admin"){
 
         window.location.href =
         "admin.html";
 
-    } else {
+    }else{
 
         window.location.href =
         "dashboard.html";
@@ -122,9 +141,11 @@ function login() {
 
 
 
-// ================= RESET PASSWORD =================
+// ================= OTP GENERATION =================
 
-function resetPassword() {
+let generatedOTP = "";
+
+function generateOTP(){
 
     let role =
     document.getElementById("forgotRole").value;
@@ -132,16 +153,76 @@ function resetPassword() {
     let email =
     document.getElementById("forgotEmail").value;
 
+    if(
+        role === "" ||
+        email === ""
+    ){
+
+        alert("Please fill role and email");
+        return;
+    }
+
+    let users =
+    JSON.parse(localStorage.getItem("users"))
+    || [];
+
+    let user =
+    users.find(
+        u =>
+        u.role === role &&
+        u.email === email
+    );
+
+    if(!user){
+
+        alert("User not found");
+        return;
+    }
+
+    generatedOTP =
+    Math.floor(
+        100000 + Math.random() * 900000
+    ).toString();
+
+    document.getElementById("otpText")
+    .innerText =
+    "Your OTP is: " + generatedOTP;
+
+    alert("OTP Generated");
+}
+
+
+
+// ================= RESET PASSWORD =================
+
+function resetPassword(){
+
+    let role =
+    document.getElementById("forgotRole").value;
+
+    let email =
+    document.getElementById("forgotEmail").value;
+
+    let enteredOTP =
+    document.getElementById("otpInput").value;
+
     let newPassword =
     document.getElementById("newPassword").value;
 
     if(
         role === "" ||
         email === "" ||
+        enteredOTP === "" ||
         newPassword === ""
-    ) {
+    ){
 
         alert("Please fill all fields");
+        return;
+    }
+
+    if(enteredOTP !== generatedOTP){
+
+        alert("Invalid OTP");
         return;
     }
 
@@ -156,7 +237,7 @@ function resetPassword() {
         user.email === email
     );
 
-    if(userIndex === -1) {
+    if(userIndex === -1){
 
         alert("User not found");
         return;
@@ -178,31 +259,24 @@ function resetPassword() {
 
 
 
-// ================= CURRENT USER =================
-
-let currentUser =
-JSON.parse(localStorage.getItem("currentUser"));
-
-
-
 // ================= DASHBOARD =================
 
-if(currentUser) {
+if(currentUser){
 
     let welcome =
     document.getElementById("welcome");
 
-    if(welcome) {
+    if(welcome){
 
         welcome.innerText =
-        "Welcome " +
-        currentUser.name;
+        "👋 Welcome Back, "
+        + currentUser.name;
     }
 
     let panelTitle =
     document.getElementById("panelTitle");
 
-    if(panelTitle) {
+    if(panelTitle){
 
         panelTitle.innerText =
         currentUser.role + " Panel";
@@ -211,7 +285,7 @@ if(currentUser) {
     let userId =
     document.getElementById("userId");
 
-    if(userId) {
+    if(userId){
 
         userId.innerText =
         currentUser.id;
@@ -220,7 +294,7 @@ if(currentUser) {
     let userRole =
     document.getElementById("userRole");
 
-    if(userRole) {
+    if(userRole){
 
         userRole.innerText =
         currentUser.role;
@@ -231,7 +305,7 @@ if(currentUser) {
 
 // ================= ADD COMPLAINT =================
 
-function addComplaint() {
+function addComplaint(){
 
     let title =
     document.getElementById("title").value;
@@ -245,15 +319,18 @@ function addComplaint() {
     if(
         title === "" ||
         description === ""
-    ) {
+    ){
 
-        alert("Fill all fields");
+        alert("Please fill all fields");
         return;
     }
 
     let complaints =
     JSON.parse(localStorage.getItem("complaints"))
     || [];
+
+    let today =
+    new Date();
 
     let complaint = {
 
@@ -280,7 +357,13 @@ function addComplaint() {
         description,
 
         status:
-        "Pending"
+        "Pending",
+
+        date:
+        today.toLocaleDateString(),
+
+        time:
+        today.toLocaleTimeString()
     };
 
     complaints.push(complaint);
@@ -300,7 +383,7 @@ function addComplaint() {
 
 // ================= LOAD USER COMPLAINTS =================
 
-function loadComplaints() {
+function loadComplaints(){
 
     let list =
     document.getElementById("complaintList");
@@ -319,23 +402,70 @@ function loadComplaints() {
     let total =
     document.getElementById("totalComplaints");
 
-    if(total) {
+    let pending =
+    document.getElementById("pendingCount");
+
+    let resolved =
+    document.getElementById("resolvedCount");
+
+    if(total){
 
         total.innerText =
         userComplaints.length;
     }
 
+    if(pending){
+
+        pending.innerText =
+        userComplaints.filter(
+        c => c.status === "Pending"
+        ).length;
+    }
+
+    if(resolved){
+
+        resolved.innerText =
+        userComplaints.filter(
+        c => c.status === "Resolved"
+        ).length;
+    }
+
     list.innerHTML = "";
 
-    if(userComplaints.length === 0) {
+    if(userComplaints.length === 0){
 
-        list.innerHTML =
-        "<p>No complaints yet</p>";
+        list.innerHTML = `
+
+        <div class="complaint">
+
+        <h3>📭 No Complaints Yet</h3>
+
+        <p>
+        Submit your first complaint
+        </p>
+
+        </div>
+        `;
 
         return;
     }
 
     userComplaints.forEach(c => {
+
+        let badgeClass = "";
+
+        if(c.status === "Pending"){
+
+            badgeClass = "pending";
+
+        }else if(c.status === "In Progress"){
+
+            badgeClass = "progress";
+
+        }else{
+
+            badgeClass = "resolved";
+        }
 
         list.innerHTML += `
 
@@ -344,7 +474,7 @@ function loadComplaints() {
         <h3>${c.title}</h3>
 
         <p>
-        <strong>Complaint ID:</strong>
+        <strong>ID:</strong>
         ${c.complaintId}
         </p>
 
@@ -353,11 +483,21 @@ function loadComplaints() {
         ${c.department}
         </p>
 
-        <p>${c.description}</p>
+        <p>
+        ${c.description}
+        </p>
 
         <p>
-        <strong>Status:</strong>
+        📅 ${c.date}
+        ⏰ ${c.time}
+        </p>
+
+        <p>
+
+        <span class="badge ${badgeClass}">
         ${c.status}
+        </span>
+
         </p>
 
         </div>
@@ -374,18 +514,22 @@ loadComplaints();
 let adminWelcome =
 document.getElementById("adminWelcome");
 
-if(currentUser &&
-currentUser.role === "Admin" &&
-adminWelcome) {
+if(
+    currentUser &&
+    currentUser.role === "Admin" &&
+    adminWelcome
+){
 
     adminWelcome.innerText =
-    "Welcome Admin " +
-    currentUser.name;
+    "👨‍💼 Welcome Admin, "
+    + currentUser.name;
 }
 
 
 
-function loadAdminComplaints() {
+// ================= ADMIN COMPLAINTS =================
+
+function loadAdminComplaints(){
 
     let adminList =
     document.getElementById("adminComplaintList");
@@ -396,17 +540,58 @@ function loadAdminComplaints() {
     JSON.parse(localStorage.getItem("complaints"))
     || [];
 
+    let searchInput =
+    document.getElementById("searchInput");
+
+    let searchValue = "";
+
+    if(searchInput){
+
+        searchValue =
+        searchInput.value.toLowerCase();
+    }
+
+    let filteredComplaints =
+    complaints.filter(c =>
+
+        c.complaintId.toLowerCase().includes(searchValue)
+        ||
+
+        c.userName.toLowerCase().includes(searchValue)
+    );
+
     adminList.innerHTML = "";
 
-    if(complaints.length === 0) {
+    if(filteredComplaints.length === 0){
 
-        adminList.innerHTML =
-        "<p>No complaints found</p>";
+        adminList.innerHTML = `
+
+        <div class="complaint">
+
+        <h3>No Complaints Found</h3>
+
+        </div>
+        `;
 
         return;
     }
 
-    complaints.forEach((c,index) => {
+    filteredComplaints.forEach((c,index) => {
+
+        let badgeClass = "";
+
+        if(c.status === "Pending"){
+
+            badgeClass = "pending";
+
+        }else if(c.status === "In Progress"){
+
+            badgeClass = "progress";
+
+        }else{
+
+            badgeClass = "resolved";
+        }
 
         adminList.innerHTML += `
 
@@ -415,7 +600,7 @@ function loadAdminComplaints() {
         <h3>${c.title}</h3>
 
         <p>
-        <strong>Complaint ID:</strong>
+        <strong>ID:</strong>
         ${c.complaintId}
         </p>
 
@@ -434,11 +619,21 @@ function loadAdminComplaints() {
         ${c.department}
         </p>
 
-        <p>${c.description}</p>
+        <p>
+        ${c.description}
+        </p>
 
         <p>
-        <strong>Status:</strong>
+        📅 ${c.date}
+        ⏰ ${c.time}
+        </p>
+
+        <p>
+
+        <span class="badge ${badgeClass}">
         ${c.status}
+        </span>
+
         </p>
 
         <select
@@ -467,9 +662,24 @@ loadAdminComplaints();
 
 
 
+// ================= SEARCH =================
+
+let searchInput =
+document.getElementById("searchInput");
+
+if(searchInput){
+
+    searchInput.addEventListener(
+        "keyup",
+        loadAdminComplaints
+    );
+}
+
+
+
 // ================= UPDATE STATUS =================
 
-function updateStatus(index,status) {
+function updateStatus(index,status){
 
     let complaints =
     JSON.parse(localStorage.getItem("complaints"))
@@ -492,7 +702,7 @@ function updateStatus(index,status) {
 
 // ================= LOGOUT =================
 
-function logout() {
+function logout(){
 
     localStorage.removeItem("currentUser");
 
